@@ -258,9 +258,40 @@ for coverage_level in coverage_levels:
 
 coverage_df = pd.DataFrame(rows)
 
-st.line_chart(
-    coverage_df.set_index("Coverage")
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+coverage_percentages = [0, 25, 50, 75, 100]
+
+ax.plot(
+    coverage_percentages,
+    coverage_df["Expected Loss ($M)"],
+    marker="o",
+    linewidth=2,
+    label="Expected Loss"
 )
+
+ax.plot(
+    coverage_percentages,
+    coverage_df["Worst-Case Loss ($M)"],
+    marker="o",
+    linewidth=2,
+    label="Worst-Case Loss"
+)
+
+ax.set_xlabel("Hedge Coverage (%)")
+ax.set_ylabel("Loss ($M)")
+ax.set_title("Risk vs. Hedge Coverage")
+
+ax.set_xticks(coverage_percentages)
+
+ax.legend()
+ax.grid(alpha=0.3)
+
+fig.tight_layout()
+
+st.pyplot(fig)
 
 
 # --------------------------------------------------
